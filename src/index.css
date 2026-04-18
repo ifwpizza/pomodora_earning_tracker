@@ -1,0 +1,120 @@
+/* ── Design Tokens ── */
+:root {
+  --bg: #07080f;
+  --bg2: #0c0e1a;
+  --bg3: #11142a;
+  --border: rgba(255, 255, 255, 0.06);
+  --border2: rgba(255, 255, 255, 0.11);
+  --work: #00ffaa;
+  --break: #38bdf8;
+  --orange: #ff7043;
+  --danger: #ff4757;
+  --text: #f8fbff;
+  --text2: #b3e6ff;
+  --text3: #7fd7ff;
+  --font: 'Outfit', sans-serif;
+  --mono: 'Space Mono', monospace;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-work: 0 0 30px rgba(0, 255, 170, 0.15);
+  --shadow-break: 0 0 30px rgba(56, 189, 248, 0.15);
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: #2e3352; border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: rgba(0, 255, 170, 0.2); color: var(--work); }
+
+/* ── Input reset ── */
+input, button, textarea {
+  font-family: var(--font);
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] { -moz-appearance: textfield; }
+
+/* ── Animations ── */
+@keyframes gridScroll {
+  to { background-position: 48px 48px; }
+}
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.05); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 20px) scale(1.03); }
+}
+@keyframes iconGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 170, 0.45); }
+}
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes earnPulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(0, 255, 170, 0.3); }
+  50% { opacity: 0.7; text-shadow: 0 0 50px rgba(0, 255, 170, 0.6); }
+}
+@keyframes cardFlash {
+  0% { background: var(--bg2); }
+  35% { background: rgba(0, 255, 170, 0.07); border-color: rgba(0, 255, 170, 0.25); }
+  100% { background: var(--bg2); border-color: var(--border); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 170, 0.2), inset 0 0 10px rgba(0, 255, 170, 0.05); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 170, 0.4), inset 0 0 15px rgba(0, 255, 170, 0.1); }
+}
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ringComplete {
+  0% { transform: scale(1) rotate(-90deg); }
+  50% { transform: scale(1.03) rotate(-90deg); }
+  100% { transform: scale(1) rotate(-90deg); }
+}
